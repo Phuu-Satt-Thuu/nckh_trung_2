@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ cá nhân - ChiDepHCMUE</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .main-header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .brand-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a73e8;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-link {
+            color: #555;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            background: #f0f0f0;
+            color: #1a73e8;
+        }
+
+        /* Profile Layout */
+        .profile-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sidebar Card */
+        .profile-sidebar {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            text-align: center;
+            align-self: start;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: #1a73e8;
+            color: #fff;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #202124;
+            margin-bottom: 5px;
+        }
+
+        .profile-username {
+            color: #5f6368;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .score-box {
+            background: #eef2f6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .score-title {
+            font-size: 13px;
+            color: #5f6368;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .score-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fbbc05;
+        }
+
+        /* Main Content */
+        .profile-main {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+        }
+
+        .card-header {
+            font-size: 20px;
+            font-weight: 700;
+            color: #202124;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: #5f6368;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: #202124;
+            font-weight: 600;
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+        }
+
+        /* History Table */
+        .history-table-container {
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .history-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #5f6368;
+            font-size: 14px;
+        }
+
+        .history-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Utilities */
+        .text-green { color: #34A853; font-weight: bold; }
+        .text-red { color: #EA4335; font-weight: bold; }
+        .text-blue { color: #1a73e8; font-weight: bold; }
+        .game-badge {
+            background: #eef2f6;
+            color: #1a73e8;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="brand-logo">
+                <img src="images/logo.png" alt="Logo" style="height: 32px; width: auto; object-fit: contain;"> ChiDepHCMUE
+            </a>
+            <div class="user-nav">
+                <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Về Danh Mục Game</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <!-- Sidebar -->
+        <aside class="profile-sidebar">
+            <div class="avatar" id="avatar-initial">?</div>
+            <div class="profile-name" id="display-name">Đang tải...</div>
+            <div class="profile-username">@<span id="display-username">...</span></div>
+
+            <div class="score-box">
+                <span class="score-title">TỔNG ĐIỂM TÍCH LŨY</span>
+                <span class="score-value"><i class="fa-solid fa-star"></i> <span id="total-score">0</span></span>
+            </div>
+            
+            <button onclick="logout()" style="width:100%; padding:10px; background:#f44336; color:white; border:none; border-radius:4px; font-weight:bold; cursor:pointer; margin-top:10px;">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="profile-main">
+            <!-- Personal Info -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fa-solid fa-address-card" style="color:#1a73e8"></i> Thông Tin Cá Nhân
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Họ và tên</span>
+                        <div class="info-value" id="info-fullname">-</div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Tên đăng nhập</span>
+                        <div class="info-value" id="info-username">-</div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email</span>
+                        <div class="info-value" id="info-email">-</div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Số điện thoại</span>
+                        <div class="info-value" id="info-phone">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Play History -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fa-solid fa-clock-rotate-left" style="color:#fbbc05"></i> Lịch Sử Chơi Game
+                </div>
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Trò chơi</th>
+                                <th>Điểm đạt được</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <!-- Dynamics goes here -->
+                            <tr>
+                                <td colspan="3" class="empty-history">
+                                    Đang tải dữ liệu lịch sử...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserProfile();
+        });
+
+        function loadUserProfile() {
+            const sessionUser = JSON.parse(localStorage.getItem('eduGameUser'));
+            
+            if (!sessionUser) {
+                alert("Vui lòng đăng nhập trước!");
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const usersDB = JSON.parse(localStorage.getItem('eduUsersDB') || '{}');
+            // The sessionUser.email holds the actual "key" in the DB based on login logic
+            const userKey = sessionUser.email;
+            const fullUserData = usersDB[userKey];
+
+            if (!fullUserData) {
+                alert("Không tìm thấy thông tin tài khoản trong cơ sở dữ liệu.");
+                return;
+            }
+
+            // Populate Sidebar
+            document.getElementById('display-name').textContent = fullUserData.name;
+            document.getElementById('display-username').textContent = fullUserData.username || userKey;
+            
+            // Generate Avatar from first letter of name
+            if(fullUserData.name) {
+                const parts = fullUserData.name.trim().split(' ');
+                const lastWord = parts[parts.length - 1];
+                document.getElementById('avatar-initial').textContent = lastWord.charAt(0).toUpperCase();
+            }
+
+            document.getElementById('total-score').textContent = (fullUserData.savedScore || fullUserData.highScore || sessionUser.totalScore || 0).toLocaleString();
+
+            // Populate Details
+            document.getElementById('info-fullname').textContent = fullUserData.name || 'Không có';
+            document.getElementById('info-username').textContent = fullUserData.username || userKey;
+            document.getElementById('info-email').textContent = fullUserData.email || 'Không có';
+            document.getElementById('info-phone').textContent = fullUserData.phone || 'Không có';
+
+            // Populate History
+            renderHistory(fullUserData.playHistory || []);
+        }
+
+        function renderHistory(history) {
+            const tbody = document.getElementById('history-body');
+            
+            if (!history || history.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="empty-history">Bạn chưa chơi trò nào. Hãy thử ngay một trò chơi nhé!</td></tr>`;
+                return;
+            }
+
+            // Sort newest first
+            history.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            let html = '';
+            history.forEach(record => {
+                const dateObj = new Date(record.date);
+                const dateStr = dateObj.toLocaleDateString('vi-VN') + ' ' + dateObj.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+                
+                let scoreClass = 'text-green';
+                let scorePrefix = '+';
+                if (record.score === 0) {
+                    scoreClass = 'text-blue';
+                    scorePrefix = '';
+                } else if (record.score < 0) {
+                    scoreClass = 'text-red';
+                    scorePrefix = '';
+                }
+
+                html += `
+                    <tr>
+                        <td style="color:#666; font-size:14px;">${dateStr}</td>
+                        <td><span class="game-badge">${record.game}</span></td>
+                        <td class="${scoreClass}">${scorePrefix}${record.score.toLocaleString()} điểm</td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        function logout() {
+            localStorage.removeItem('eduGameUser');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+
+</html>

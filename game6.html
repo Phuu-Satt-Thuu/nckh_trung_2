@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiến Cơ Không Gian - ChiDepHCMUE</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="game6.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="brand-logo">
+                <img src="images/logo.png" alt="Logo" style="height: 32px; width: auto; object-fit: contain;"> ChiDepHCMUE
+            </a>
+            <div class="user-info">
+                <span><i class="fa-solid fa-circle-user"></i> <span id="display-username">Học viên</span></span>
+                <span class="score-badge"><i class="fa-solid fa-star"></i> <span id="master-score">0</span></span>
+            </div>
+            <a href="index.html" class="back-link"><i class="fa-solid fa-house"></i> Về Trang Chủ</a>
+        </div>
+    </header>
+
+    <main class="game-container">
+        <!-- Sidebar Info -->
+        <aside class="game-sidebar">
+            <div class="info-card pixel-box">
+                <h3 class="pixel-text">GALAXIAN CHINESE</h3>
+
+                <div class="life-container">
+                    <span>Mạng:</span>
+                    <div id="lives-display">
+                        <i class="fa-solid fa-heart life-icon on"></i>
+                        <i class="fa-solid fa-heart life-icon on"></i>
+                        <i class="fa-solid fa-heart life-icon on"></i>
+                        <i class="fa-solid fa-heart life-icon on"></i>
+                    </div>
+                </div>
+
+                <div class="score-display">
+                    <span>Điểm:</span>
+                    <strong id="score" class="pixel-text">0</strong>
+                </div>
+
+                <div class="target-word-box">
+                    <span>Chữ của bạn:</span>
+                    <div id="current-player-char" class="big-chinese-char">?</div>
+                </div>
+            </div>
+
+            <div class="instructions-card pixel-box">
+                <h4><i class="fa-solid fa-gamepad"></i> Hướng Dẫn</h4>
+                <p>- Bạn sẽ điều khiển máy bay mang một nửa từ ghép.</p>
+                <p>- Kẻ thù mang theo các nửa còn lại trôi xuống từ không gian.</p>
+                <p>- Bắn <b>ĐÚNG</b> phi thuyền tạo thành từ có nghĩa: <b>+20 Điểm</b>.</p>
+                <p>- Bắn <b>SAI</b> phi thuyền (ghép vô nghĩa): <b>-1 Mạng</b>.</p>
+                <p>- Hết 4 mạng: Game Over!</p>
+                <p style="margin-top:10px; color:#ff9800;">[Mũi Tên Trái/Phải] di chuyển.<br>[Space] để bắn.</p>
+            </div>
+
+            <button class="action-btn save-btn" id="save-btn"
+                style="background:#4CAF50; color:#fff; border:none; margin-top: 10px;"><i
+                    class="fa-solid fa-floppy-disk"></i> Lưu & Thoát</button>
+        </aside>
+
+        <!-- Main Game Area -->
+        <section class="game-area">
+            <div id="game-overlay" class="game-overlay">
+                <h1 style="font-family: 'Quicksand', sans-serif; font-weight: 700; text-transform: uppercase;">Nhấn nút
+                    bên dưới để bắt đầu</h1>
+                <button id="start-game-btn" class="action-btn pixel-btn">Start Game</button>
+            </div>
+            <canvas id="gameCanvas" width="550" height="550"></canvas>
+        </section>
+    </main>
+
+    <!-- Result Modal -->
+    <div class="overlay" id="result-modal">
+        <div class="modal-box pixel-box" id="result-modal-box">
+            <h2 id="result-title" class="pixel-text" style="color:red; font-size: 2rem;">GAME OVER</h2>
+            <p id="result-message" style="margin-top:20px; font-size: 1.2rem;">Hạm đội của bạn đã bị tiêu diệt.</p>
+            <div class="stats-box" style="background:#111; border: 2px solid #333; margin-top: 20px;">
+                <div class="stat"><span class="pixel-text" id="final-score" style="color:#00e5ff;">0</span> <br>Điểm
+                </div>
+            </div>
+            <div id="vocab-container" class="vocab-section" style="display: none;"></div>
+            <div class="modal-actions" style="margin-top:30px;">
+                <button class="action-btn" onclick="window.location.reload()"><i class="fa-solid fa-satellite"></i> Chơi
+                    Lại</button>
+                <button class="action-btn secondary" onclick="window.location.href='index.html'"><i
+                        class="fa-solid fa-house"></i> Về Cứ Điểm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="vocabData.js"></script>
+    <script src="game6.js"></script>
+
+</body>
+
+</html>

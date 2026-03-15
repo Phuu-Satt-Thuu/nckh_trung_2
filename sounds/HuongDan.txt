@@ -1,0 +1,6 @@
+Vui lòng dán các file âm thanh MP3 vào đây với các tên sau:
+- start.mp3 (Nhạc dạo đầu)
+- suspense.mp3 (Nhạc kịch tính lúc chờ trả lời)
+- final_answer.mp3 (Nhạc lúc chọn đáp án)
+- correct.mp3 (Nhạc trả lời đúng)
+- wrong.mp3 (Nhạc trả lời sai)

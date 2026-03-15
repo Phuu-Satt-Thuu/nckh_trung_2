@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trò Chơi Số 3: Ai Là Triệu Phú Tiếng Trung</title>
+    <link rel="stylesheet" href="game3.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="game-header">
+            <button class="exit-btn" onclick="window.location.href='index.html'"><i class="fa-solid fa-arrow-left"></i>
+                Trở về</button>
+            <div class="header-title">Ai Là Triệu Phú - Tiếng Trung</div>
+            <div class="lifelines">
+                <button class="lifeline-btn" id="ll-5050" title="50:50">50:50</button>
+                <button class="lifeline-btn" id="ll-swap" title="Đổi câu hỏi"><i
+                        class="fa-solid fa-rotate-right"></i></button>
+            </div>
+        </header>
+
+        <main class="game-area">
+            <!-- Left Panel: Q&A -->
+            <div class="qa-panel">
+                <div class="question-box">
+                    <span class="question-number" id="q-number">Câu 1</span>
+                    <div class="question-text" id="question-text">Loading...</div>
+                </div>
+
+                <div class="options-grid">
+                    <button class="option-btn" id="opt-A" onclick="checkAnswer(0)">
+                        <span class="opt-label">A:</span> <span class="opt-text" id="text-A">...</span>
+                    </button>
+                    <button class="option-btn" id="opt-B" onclick="checkAnswer(1)">
+                        <span class="opt-label">B:</span> <span class="opt-text" id="text-B">...</span>
+                    </button>
+                    <button class="option-btn" id="opt-C" onclick="checkAnswer(2)">
+                        <span class="opt-label">C:</span> <span class="opt-text" id="text-C">...</span>
+                    </button>
+                    <button class="option-btn" id="opt-D" onclick="checkAnswer(3)">
+                        <span class="opt-label">D:</span> <span class="opt-text" id="text-D">...</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Money Tree -->
+            <div class="money-tree-panel">
+                <ul class="money-list" id="money-list">
+                    <!-- Javascript will populate 15 to 1 -->
+                </ul>
+            </div>
+        </main>
+
+        <!-- Overlay for Win/Lose/Result -->
+        <div class="overlay" id="overlay" style="display: none;">
+            <div class="overlay-content">
+                <h2 id="overlay-title">Win/Lose</h2>
+                <p id="overlay-message">Message here</p>
+                <div class="overlay-buttons">
+                    <button class="btn btn-primary" onclick="initGame()">Chơi Lại</button>
+                    <button class="btn btn-secondary" onclick="window.location.href='index.html'">Về Trang Chủ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="vocabData.js"></script>
+    <script src="game3.js"></script>
+</body>
+
+</html>

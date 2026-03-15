@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Viết Nét Chữ - ChiDepHCMUE</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="game5.css">
+    <!-- HanziWriter Library for Chinese Character Stroke Recognition -->
+    <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="brand-logo">
+                <img src="images/logo.png" alt="Logo" style="height: 32px; width: auto; object-fit: contain;"> ChiDepHCMUE
+            </a>
+            <div class="user-info">
+                <span><i class="fa-solid fa-circle-user"></i> <span id="display-username">Học viên</span></span>
+                <span class="score-badge"><i class="fa-solid fa-star"></i> <span id="master-score">0</span></span>
+            </div>
+            <a href="index.html" class="back-link"><i class="fa-solid fa-house"></i> Về Trang Chủ</a>
+        </div>
+    </header>
+
+    <main class="game-container">
+        <!-- Sidebar Info -->
+        <aside class="game-sidebar">
+            <div class="info-card">
+                <h3>Thử Thách 5 Phút</h3>
+                <div class="score-display">
+                    <span>Số chữ đã viết:</span>
+                    <strong id="words-count">0</strong>
+                </div>
+                <div class="score-display" style="margin-top: 15px; color: #ff9800;">
+                    <span>Điểm:</span>
+                    <strong id="score">0</strong>
+                </div>
+                <div class="score-display" style="margin-top: 15px; color: #f44336;">
+                    <span>Thời gian:</span>
+                    <strong id="timer"><i class="fa-regular fa-clock"></i> 5:00</strong>
+                </div>
+            </div>
+
+            <div class="instructions-card">
+                <h4><i class="fa-solid fa-circle-info"></i> Cách chơi:</h4>
+                <p>Mỗi lượt sẽ hiển thị mờ một chữ Hán. Dùng chuột hoặc ngón tay để <b>vẽ theo đúng thứ tự nét chữ</b>.
+                    Hệ thống sẽ tự động nhận diện nếu bạn vẽ đúng nét.</p>
+                <p style="margin-top: 10px;">Hoàn thành càng nhiều chữ trong 5 phút để được điểm càng cao!</p>
+            </div>
+
+            <button class="action-btn secondary" id="skip-btn"><i class="fa-solid fa-forward"></i> Bỏ qua từ
+                này</button>
+            <button class="action-btn save-btn" id="save-btn"
+                style="background:#4CAF50; color:#fff; border:none; margin-top: 10px;"><i
+                    class="fa-solid fa-floppy-disk"></i> Lưu & Kết thúc sớm</button>
+        </aside>
+
+        <!-- Main Game Area -->
+        <section class="game-area">
+            <div class="game-header">
+                <h2><i class="fa-solid fa-pen-nib"></i> Tập Viết Chữ Hán</h2>
+            </div>
+
+            <!-- Drawing Canvas wrapper -->
+            <div class="canvas-wrapper">
+                <div class="canvas-container" id="character-target-div"></div>
+
+                <div class="canvas-controls">
+                    <button id="hint-btn" class="ctrl-btn" title="Xem Gợi Ý"><i class="fa-solid fa-eye"></i> Gợi
+                        Ý</button>
+                    <button id="clear-btn" class="ctrl-btn" title="Viết Lại Từ Đầu"><i class="fa-solid fa-eraser"></i>
+                        Xóa Vẽ Lại</button>
+                </div>
+
+                <div id="feedback" class="feedback-message">Hãy bắt đầu nét đầu tiên!</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Result Modal -->
+    <div class="overlay" id="result-modal">
+        <div class="modal-box">
+            <div id="result-icon-container" class="result-icon success"><i id="result-icon"
+                    class="fa-solid fa-clock"></i></div>
+            <h2 id="result-title">Hết Giờ!</h2>
+            <p id="result-message">Bạn đã vượt qua thử thách.</p>
+            <div class="stats-box">
+                <div class="stat"><span id="final-words">0</span> chữ</div>
+                <div class="stat"><span id="final-score">0</span> điểm</div>
+            </div>
+            <div class="modal-actions">
+                <button class="action-btn" onclick="window.location.reload()"><i class="fa-solid fa-rotate-right"></i>
+                    Chơi Lại</button>
+                <button class="action-btn secondary" onclick="window.location.href='index.html'"><i
+                        class="fa-solid fa-house"></i> Về Trang Chủ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="vocabData.js"></script>
+    <script src="game5.js"></script>
+
+</body>
+
+</html>

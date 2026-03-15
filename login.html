@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - ChiDepHCMUE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #eef2f6;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            min-height: 100vh;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 900px;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            border-radius: 4px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 2px solid #eef2f6;
+        }
+
+        .header .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a73e8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header .nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header .nav button {
+            padding: 8px 16px;
+            border: 1px solid #ccc;
+            background: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .header .nav button:hover {
+            background-color: #f8f9fa;
+        }
+
+        .main-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .google-btn {
+            width: 100%;
+            background: #4285F4;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .google-btn i {
+            background: white;
+            color: #4285F4;
+            border-radius: 50%;
+            padding: 4px;
+            font-size: 14px;
+        }
+
+        .google-btn:hover {
+            background: #3367d6;
+        }
+
+        .separator {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #999;
+            margin-bottom: 20px;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .separator::before,
+        .separator::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .separator:not(:empty)::before {
+            margin-right: 15px;
+        }
+
+        .separator:not(:empty)::after {
+            margin-left: 15px;
+        }
+
+        .form-group {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #3bb3f9;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #3bb3f9;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 30px;
+        }
+
+        .login-btn:hover {
+            background: #2a9ae0;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            font-size: 14px;
+        }
+
+        .links a {
+            color: #3bb3f9;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Modal & Views */
+        .view {
+            display: none;
+            width: 100%;
+        }
+
+        .view.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .error-msg {
+            color: #d93025;
+            font-size: 13px;
+            margin-top: 8px;
+            margin-bottom: 5px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <header class="header">
+            <div class="logo"><img src="images/logo.png" alt="Logo" style="height: 32px; width: auto; object-fit: contain;"> ChiDepHCMUE</div>
+            <div class="nav">
+                <button onclick="switchView('login')">Đăng nhập</button>
+                <button onclick="switchView('register')">Đăng ký</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- LOGIN VIEW -->
+            <div id="view-login" class="view active">
+                <h1>Log in to ChiDepHCMUE</h1>
+
+                <button class="google-btn" onclick="alert('Tính năng đang phát triển!')">
+                    <i class="fa-brands fa-google"></i> Sign in with Google
+                </button>
+
+                <div class="separator">HOẶC</div>
+
+                <div class="form-group">
+                    <input type="text" id="login-identifier" placeholder="Email hoặc tên đăng nhập">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="login-password" placeholder="Mật khẩu">
+                    <div id="login-error" class="error-msg">Sai tài khoản hoặc mật khẩu!</div>
+                </div>
+
+                <label class="remember-me">
+                    <input type="checkbox" id="login-remember"> Nhớ mật khẩu?
+                </label>
+
+                <button class="login-btn" onclick="handleLogin()">Đăng nhập</button>
+
+                <div class="links">
+                    <a href="#" onclick="forgotPassword()">Bạn quên mật khẩu?</a>
+                    <a href="#" onclick="switchView('register')">Đăng ký tài khoản miễn phí</a>
+                </div>
+            </div>
+
+            <!-- REGISTER VIEW -->
+            <div id="view-register" class="view">
+                <h1>Đăng ký tài khoản</h1>
+
+                <div class="form-group">
+                    <input type="text" id="reg-fullname" placeholder="Họ và tên">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="reg-username" placeholder="Tên đăng nhập (viết liền không dấu)">
+                    <div id="reg-user-error" class="error-msg">Tên đăng nhập đã tồn tại!</div>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="reg-phone" placeholder="Số điện thoại">
+                </div>
+                <div class="form-group">
+                    <input type="email" id="reg-email" placeholder="Địa chỉ Email">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="reg-password" placeholder="Mật khẩu">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="reg-confirm" placeholder="Nhập lại mật khẩu">
+                    <div id="reg-pwd-error" class="error-msg">Mật khẩu không khớp!</div>
+                </div>
+
+                <button class="login-btn" onclick="handleRegister()">Tạo tài khoản</button>
+
+                <div class="links">
+                    <a href="#" onclick="switchView('login')">Đã có tài khoản? Đăng nhập ngay</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchView(viewName) {
+            document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+            document.getElementById('view-' + viewName).classList.add('active');
+        }
+
+        // Allow entering key to submit on register
+        document.getElementById('reg-confirm').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') handleRegister();
+        });
+
+        // Allow entering key to submit on login
+        document.getElementById('login-password').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') handleLogin();
+        });
+
+        function handleRegister() {
+            const fullname = document.getElementById('reg-fullname').value.trim();
+            const username = document.getElementById('reg-username').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+
+            document.getElementById('reg-user-error').style.display = 'none';
+            document.getElementById('reg-pwd-error').style.display = 'none';
+
+            if (!fullname || !username || !email || !password || !phone) {
+                alert("Vui lòng điền đầy đủ thông tin (Họ tên, Tên ĐN, SĐT, Email, Mật khẩu)!");
+                return;
+            }
+
+            if (password !== confirm) {
+                document.getElementById('reg-pwd-error').style.display = 'block';
+                return;
+            }
+
+            let usersDB = JSON.parse(localStorage.getItem('eduUsersDB') || '{}');
+
+            // Check for existing username, email, or phone
+            const userKey = username.toLowerCase();
+            const emailLower = email.toLowerCase();
+
+            for (let key in usersDB) {
+                const u = usersDB[key];
+
+                // Check Username
+                if (key === userKey || (u.username && u.username.toLowerCase() === userKey)) {
+                    document.getElementById('reg-user-error').textContent = 'Tên đăng nhập đã tồn tại!';
+                    document.getElementById('reg-user-error').style.display = 'block';
+                    return;
+                }
+
+                // Check Email
+                if (u.email && u.email.toLowerCase() === emailLower) {
+                    alert('Địa chỉ Email này đã được đăng ký cho một tài khoản khác!');
+                    return;
+                }
+
+                // Check Phone
+                if (u.phone && u.phone === phone) {
+                    alert('Số điện thoại này đã được đăng ký cho một tài khoản khác!');
+                    return;
+                }
+            }
+
+            // Save new user using username as the specific database key so it doesn't collide
+            usersDB[userKey] = {
+                username: username, // Explicit username field (Preserves original case)
+                email: email,
+                phone: phone,
+                name: fullname,
+                password: password, // Exact case password
+                savedScore: 0,
+                highScore: 0
+            };
+
+            localStorage.setItem('eduUsersDB', JSON.stringify(usersDB));
+            alert("Đăng ký thành công! Vui lòng đăng nhập.");
+
+            // Clear fields
+            document.getElementById('reg-fullname').value = '';
+            document.getElementById('reg-username').value = '';
+            document.getElementById('reg-phone').value = '';
+            document.getElementById('reg-email').value = '';
+            document.getElementById('reg-password').value = '';
+            document.getElementById('reg-confirm').value = '';
+
+            switchView('login');
+        }
+
+        function handleLogin() {
+            const identifier = document.getElementById('login-identifier').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errorMsg = document.getElementById('login-error');
+
+            errorMsg.style.display = 'none';
+
+            if (!identifier || !password) {
+                errorMsg.textContent = "Vui lòng nhập tài khoản và mật khẩu!";
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            let usersDB = JSON.parse(localStorage.getItem('eduUsersDB') || '{}');
+
+            // Search criteria: match key OR match username OR match email field
+            let userRecord = null;
+            let recordKey = null;
+            const targetId = identifier.toLowerCase();
+
+            for (let key in usersDB) {
+                const u = usersDB[key];
+                if (key === targetId || (u.username && u.username.toLowerCase() === targetId) || (u.email && u.email.toLowerCase() === targetId)) {
+                    userRecord = u;
+                    recordKey = key;
+                    break;
+                }
+            }
+
+            if (userRecord && userRecord.password === password) {
+                // Success: Build session matching the structure other scripts use
+                const userSessionInfo = {
+                    id: 'user_' + Math.random().toString(36).substr(2, 9),
+                    name: userRecord.name,
+                    email: recordKey, // Keep mapping recordKey here so game1-game6 functions accurately find the user back array saving
+                    totalScore: userRecord.savedScore
+                };
+                localStorage.setItem('eduGameUser', JSON.stringify(userSessionInfo));
+                window.location.href = 'index.html';
+            } else {
+                errorMsg.textContent = "Sai tài khoản hoặc mật khẩu!";
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function forgotPassword() {
+            const loginId = prompt("Vui lòng nhập Tên đăng nhập của tài khoản bạn đã quên mật khẩu:");
+            if (!loginId) return;
+
+            let usersDB = JSON.parse(localStorage.getItem('eduUsersDB') || '{}');
+            let userRecord = null;
+            let recordKey = null;
+            const targetId = loginId.trim().toLowerCase();
+
+            for (let key in usersDB) {
+                const u = usersDB[key];
+                if (key.toLowerCase() === targetId || (u.username && u.username.toLowerCase() === targetId)) {
+                    userRecord = u;
+                    recordKey = key;
+                    break;
+                }
+            }
+
+            if (!userRecord) {
+                alert("Không tìm thấy Tên đăng nhập này trong hệ thống.");
+                return;
+            }
+
+            const verificationMethod = prompt("Vui lòng nhập Email HOẶC Số điện thoại gắn với tài khoản này để nhận mã xác minh:");
+            if (!verificationMethod) return;
+
+            if (verificationMethod.trim() !== userRecord.email && verificationMethod.trim() !== userRecord.phone) {
+                alert("Email hoặc Số điện thoại xác minh không trùng khớp với hồ sơ đăng ký của tài khoản này!");
+                return;
+            }
+
+            // Generate mock OTP
+            const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+            alert(`Hệ thống đã gửi hộp thư mã xác nhận OTP.\nMÃ CỦA BẠN LÀ: [ ${otpCode} ]\n(Đây là mã giả lập)`);
+
+            const enteredCode = prompt("Vui lòng nhập mã OTP gồm 6 chữ số:");
+            if (enteredCode !== otpCode) {
+                alert("Mã xác minh không đúng. Đã hủy bỏ quá trình đổi mật khẩu.");
+                return;
+            }
+
+            // Flow changed: User confirms password twice now.
+            const newPwd = prompt("Mã hợp lệ! Nhập MẬT KHẨU MỚI của bạn:");
+            if (!newPwd) {
+                alert("Chưa nhập mật khẩu mới. Hủy thao tác.");
+                return;
+            }
+
+            const newPwdConfirm = prompt("Nhập LẠI mật khẩu MỚI một lần nữa:");
+            if (newPwd !== newPwdConfirm) {
+                alert("Mật khẩu nhập lại không khớp. Bạn cần thao tác lại từ đầu.");
+                return;
+            }
+
+            userRecord.password = newPwd;
+            usersDB[recordKey] = userRecord;
+            localStorage.setItem('eduUsersDB', JSON.stringify(usersDB));
+            alert("Đổi mật khẩu thành công! Bây giờ bạn có thể đăng nhập bằng mật khẩu mới vừa đặt.");
+        }
+    </script>
+</body>
+
+</html>

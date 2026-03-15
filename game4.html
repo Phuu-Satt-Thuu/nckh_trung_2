@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiếc Nón Kỳ Diệu - ChiDepHCMUE</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="game4.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="brand-logo">
+                <img src="images/logo.png" alt="Logo" style="height: 32px; width: auto; object-fit: contain;"> ChiDepHCMUE
+            </a>
+            <div class="user-info">
+                <span><i class="fa-solid fa-circle-user"></i> <span id="display-username">Học viên</span></span>
+                <span class="score-badge"><i class="fa-solid fa-star"></i> <span id="master-score">0</span></span>
+            </div>
+            <a href="index.html" class="back-link"><i class="fa-solid fa-house"></i> Về Trang Chủ</a>
+        </div>
+    </header>
+
+    <main class="game-container">
+        <div class="wheel-section">
+            <div class="wheel-wrapper">
+                <div class="pointer"><i class="fa-solid fa-caret-down"></i></div>
+                <canvas id="wheelCanvas" width="500" height="500"></canvas>
+            </div>
+            <button id="spin-btn" class="action-btn spin-btn"><i class="fa-solid fa-rotate-right"></i> Quay Nón</button>
+        </div>
+
+        <div class="info-section">
+            <div class="score-board">
+                <h2>Điểm Ván Này</h2>
+                <div class="current-score" id="current-score">0</div>
+                <button id="save-btn" class="action-btn save-btn"><i class="fa-solid fa-floppy-disk"></i> Lưu điểm & Kết
+                    thúc</button>
+            </div>
+            <div class="game-rules">
+                <h3>Luật Chơi</h3>
+                <ul>
+                    <li>Nhấn <b>Quay Nón</b> để lấy điểm.</li>
+                    <li>Có tổng cộng 30 ô, bao gồm <b>Giải Thưởng Lớn</b> và <b>Dừng Câu Chơi</b>.</li>
+                    <li>Khi quay vào ô điểm, bạn phải trả lời đúng 1 câu hỏi tiếng Trung để nhận điểm.</li>
+                    <li>Nếu quay trúng <b>Dừng Cuộc Chơi</b>, ván chơi kết thúc ngay lập tức.</li>
+                    <li>Bạn có thể chọn <b>Lưu điểm & Kết thúc</b> để lưu số điểm hiện tại trước khi rủi ro quay tiếp.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Question Modal -->
+    <div class="overlay" id="question-modal">
+        <div class="modal-box question-box">
+            <div class="modal-header">Câu Hỏi Trắc Nghiệm</div>
+            <div class="potential-prize">Phần thưởng: <span id="prize-amount"></span> điểm</div>
+            <div class="question-text" id="q-text">Đang tải câu hỏi...</div>
+            <div class="options-grid" id="options-grid">
+                <!-- Buttons injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="overlay" id="result-modal">
+        <div class="modal-box result-box">
+            <div class="result-icon" id="result-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h2 id="result-title">Kết quả</h2>
+            <p id="result-message">Tin nhắn</p>
+            <button class="action-btn next-btn" id="next-btn"><i class="fa-solid fa-arrow-right"></i> Tiếp tục</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="vocabData.js"></script>
+    <script src="game4.js"></script>
+</body>
+
+</html>

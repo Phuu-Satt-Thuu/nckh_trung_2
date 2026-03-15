@@ -1,0 +1,360 @@
+/* game3.css */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    /* Dark blue background typical of Millionaire game */
+    background: radial-gradient(circle, #1a2a6c, #112B5C, #000000);
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1100px;
+    height: 90vh;
+    max-height: 700px;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 20px rgba(0, 50, 200, 0.5);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Header */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: linear-gradient(to bottom, #0d1b42, #070e20);
+    border-bottom: 2px solid #ed8a19;
+}
+
+.header-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ed8a19;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.exit-btn {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.exit-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.lifelines {
+    display: flex;
+    gap: 15px;
+}
+
+.lifeline-btn {
+    width: 50px;
+    height: 35px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0d1b42, #1a2a6c);
+    border: 2px solid #ed8a19;
+    color: #ed8a19;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.lifeline-btn:hover:not(:disabled) {
+    background: #ed8a19;
+    color: #000;
+}
+
+.lifeline-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    border-color: #555;
+    color: #555;
+}
+
+.lifeline-btn.used {
+    position: relative;
+}
+
+.lifeline-btn.used::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: red;
+    transform: rotate(45deg);
+}
+
+/* Main Area */
+.game-area {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Left Panel */
+.qa-panel {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px;
+    gap: 20px;
+}
+
+.question-box {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0), #0d1b42, rgba(0, 0, 0, 0));
+    border: 2px solid #ed8a19;
+    border-radius: 40px;
+    padding: 30px 40px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 15px rgba(237, 138, 25, 0.3);
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.question-number {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000;
+    color: #ed8a19;
+    padding: 5px 15px;
+    border: 1px solid #ed8a19;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.question-text {
+    font-size: 1.5rem;
+    line-height: 1.5;
+    font-family: 'Noto Sans SC', sans-serif;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.option-btn {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #0d1b42 10%, #0d1b42 90%, rgba(0, 0, 0, 0) 100%);
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 40px;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    font-family: 'Noto Sans SC', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.option-btn:hover:not(:disabled) {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #ed8a19 10%, #ed8a19 90%, rgba(0, 0, 0, 0) 100%);
+    color: #000;
+}
+
+.opt-label {
+    color: #ed8a19;
+    font-weight: bold;
+    margin-right: 15px;
+    font-size: 1.3rem;
+}
+
+.option-btn:hover:not(:disabled) .opt-label {
+    color: #000;
+}
+
+/* States */
+.option-btn.selected {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #ed8a19 10%, #ed8a19 90%, rgba(0, 0, 0, 0) 100%) !important;
+    border-color: #ed8a19;
+    color: #000;
+}
+
+.option-btn.selected .opt-label {
+    color: #000;
+}
+
+/* The correct answer flashes green */
+.option-btn.correct {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #4CAF50 10%, #4CAF50 90%, rgba(0, 0, 0, 0) 100%) !important;
+    border-color: #4CAF50;
+    color: #fff;
+    animation: flashGreen 0.5s 3;
+}
+
+.option-btn.correct .opt-label {
+    color: #fff;
+}
+
+.option-btn.wrong {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #f44336 10%, #f44336 90%, rgba(0, 0, 0, 0) 100%) !important;
+    border-color: #f44336;
+    color: #fff;
+}
+
+.option-btn.wrong .opt-label {
+    color: #fff;
+}
+
+@keyframes flashGreen {
+
+    0%,
+    100% {
+        background: #4CAF50;
+    }
+
+    50% {
+        background: #0d1b42;
+    }
+}
+
+
+/* Right Panel / Money Tree */
+.money-tree-panel {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.6);
+    border-left: 2px solid #555;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.money-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column-reverse;
+    /* Bottom to top */
+    gap: 5px;
+}
+
+.money-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 15px;
+    font-size: 1.1rem;
+    color: #ed8a19;
+    border-radius: 5px;
+}
+
+.money-item.milestone {
+    color: #fff;
+    font-weight: bold;
+}
+
+.money-item.active {
+    background: #ed8a19;
+    color: #000;
+    font-weight: bold;
+}
+
+.money-item.passed {
+    color: #888;
+}
+
+/* Overlay */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay-content {
+    background: #fff;
+    color: #333;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.overlay-content h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #1a2a6c;
+}
+
+.overlay-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.overlay-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: #2196F3;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1976D2;
+}
+
+.btn-secondary {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #bdbdbd;
+}

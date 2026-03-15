@@ -1,0 +1,790 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cùng Học Tiếng Trung</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f6f9;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2196f3;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-nav {
+            display: flex;
+            gap: 20px;
+            font-weight: 500;
+        }
+
+        .user-nav a {
+            text-decoration: none;
+            color: #555;
+            transition: color 0.2s;
+        }
+
+        .user-nav a:hover,
+        .user-nav a.active {
+            color: #2196f3;
+        }
+
+        /* User Dashboard Banner */
+        .dashboard-banner {
+            background: linear-gradient(135deg, #1976d2 0%, #2196f3 100%);
+            color: white;
+            padding: 40px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .user-info p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .total-score {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 30px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .total-score h2 {
+            font-size: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .total-score span {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Layout */
+        .layout-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 30px;
+            gap: 30px;
+            flex: 1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            align-self: flex-start;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hsk-menu {
+            list-style: none;
+        }
+
+        .hsk-level {
+            margin-bottom: 15px;
+        }
+
+        .hsk-header {
+            font-weight: 600;
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .hsk-header:hover {
+            background: #e9ecef;
+        }
+
+        .hsk-header.active {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .lesson-menu {
+            list-style: none;
+            padding-left: 15px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .lesson-menu.show {
+            display: block;
+        }
+
+        .lesson-item {
+            padding: 8px 15px;
+            margin-bottom: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #555;
+            transition: all 0.2s;
+        }
+
+        .lesson-item:hover {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .lesson-item.active {
+            background: #2196f3;
+            color: white;
+            font-weight: 500;
+        }
+
+        /* Game Grid Container */
+        .main-content {
+            flex: 1;
+            width: 100%;
+        }
+
+        .lesson-info-header {
+            background: #fff;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Game Card */
+        .game-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-thumb {
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            color: #fff;
+        }
+
+        .thumb-1 {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .thumb-2 {
+            background: linear-gradient(to bottom, #87CEEB 0%, #4CAF50 100%);
+        }
+
+        .game-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .game-type {
+            font-size: 0.85rem;
+            color: #666;
+            background: #eee;
+            align-self: flex-start;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        .game-score {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #888;
+        }
+
+        .high-score {
+            color: #fbbc04;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Leaderboard Modal Styles */
+        .leaderboard {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .leaderboard-title {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .ranking-list {
+            list-style: none;
+        }
+
+        .ranking-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 10px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .ranking-item:last-child {
+            border-bottom: none;
+        }
+
+        .rank-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+        }
+
+        .rank-num {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #999;
+            width: 30px;
+            text-align: center;
+        }
+
+        .rank-1 .rank-num {
+            color: #fbbc04;
+            font-size: 1.5rem;
+        }
+
+        .rank-2 .rank-num {
+            color: #9e9e9e;
+            font-size: 1.4rem;
+        }
+
+        .rank-3 .rank-num {
+            color: #cd7f32;
+            font-size: 1.3rem;
+        }
+
+        .rank-score {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-bar">
+        <div class="brand">
+            <img src="images/logo.png" alt="Logo" style="height: 32px; width: auto; object-fit: contain;"> ChiDepHCMUE
+        </div>
+        <div class="user-nav">
+            <a href="#" class="active"><i class="fa-solid fa-layer-group"></i> Kho trò chơi</a>
+            <a href="#"><i class="fa-solid fa-chart-line"></i> Kết quả của tôi</a>
+        </div>
+    </nav>
+
+    <!-- User Dashboard -->
+    <header class="dashboard-banner">
+        <div class="user-info">
+            <h1>Chào mừng trở lại, Học viên!</h1>
+            <p>Hãy chọn một trò chơi để tiếp tục học tiếng Trung nhé.</p>
+        </div>
+        <div class="total-score">
+            <h2><i class="fa-solid fa-star" style="color: #fbbc04;"></i> <span id="master-score">0</span></h2>
+            <span>Tổng Điểm Tích Lũy</span>
+        </div>
+    </header>
+
+    <!-- Layout Container -->
+    <div class="layout-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3 class="sidebar-title"><i class="fa-solid fa-book"></i> Chọn Bài Học</h3>
+            <ul class="hsk-menu" id="hsk-menu">
+                <!-- HSK Menus injected via JS -->
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="lesson-info-header">
+                <h2 class="section-title" style="margin-bottom: 0;" id="current-lesson-title"><i
+                        class="fa-solid fa-book-open"></i> HSK 1 - Bài 1</h2>
+                <div style="color: #666;"><i class="fa-solid fa-list-check"></i> Đã chọn</div>
+            </div>
+
+            <div class="game-grid" id="game-grid-container">
+                <!-- Game 1 -->
+                <a href="game1.html" class="game-card">
+                    <div class="game-thumb thumb-1">
+                        <i class="fa-solid fa-link"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Tìm Cặp Từ (Pikachu)</h3>
+                        <span class="game-type">Nối 2 từ giống nhau</span>
+                        <div class="game-score">
+                            <span>Lần chơi cuối: Chưa chơi</span>
+                            <div class="high-score"><i class="fa-solid fa-trophy"></i> Khởi động</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Game 2 -->
+                <a href="game2.html" class="game-card">
+                    <div class="game-thumb thumb-2">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Hangman: Luyện Tập (练习)</h3>
+                        <span class="game-type">Người treo cổ cơ bản</span>
+                        <div class="game-score">
+                            <span>Lần chơi cuối: Chưa chơi</span>
+                            <div class="high-score"><i class="fa-solid fa-trophy"></i> Khởi động</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Game 3 -->
+                <a href="game3.html" class="game-card">
+                    <div class="game-thumb" style="background: linear-gradient(135deg, #1a2a6c 0%, #000000 100%);">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Ai Là Triệu Phú</h3>
+                        <span class="game-type">Trắc nghiệm kiến thức</span>
+                        <div class="game-score">
+                            <span>Lần chơi cuối: Chưa chơi</span>
+                            <div class="high-score"><i class="fa-solid fa-trophy"></i> Khởi động</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Game 4 -->
+                <a href="game4.html" class="game-card">
+                    <div class="game-thumb" style="background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);">
+                        <i class="fa-solid fa-dharmachakra"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Chiếc Nón Kỳ Diệu</h3>
+                        <span class="game-type">Vòng quay & Trắc nghiệm</span>
+                        <div class="game-score">
+                            <span>Lần chơi cuối: Chưa chơi</span>
+                            <div class="high-score"><i class="fa-solid fa-trophy"></i> Khởi động</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Game 5 -->
+                <a href="game5.html" class="game-card">
+                    <div class="game-thumb" style="background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Học Viết Nét Chữ</h3>
+                        <span class="game-type">Vẽ nét tay / Phản xạ chữ</span>
+                        <div class="game-score">
+                            <span>Lần chơi cuối: Chưa chơi</span>
+                            <div class="high-score"><i class="fa-solid fa-trophy"></i> Khởi động</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Game 6 -->
+                <a href="game6.html" class="game-card">
+                    <div class="game-thumb" style="background: linear-gradient(135deg, #1cb5e0 0%, #000851 100%);">
+                        <i class="fa-solid fa-space-awesome"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Chiến Cơ Không Gian</h3>
+                        <span class="game-type">Bắn phi thuyền ghép từ</span>
+                        <div class="game-score">
+                            <span>Lần chơi cuối: Chưa chơi</span>
+                            <div class="high-score"><i class="fa-solid fa-trophy"></i> Khởi động</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Game 7 -->
+                <a href="game7.html" class="game-card">
+                    <div class="game-thumb" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fa-solid fa-hand-pointer"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Kéo Thả Chữ Hán</h3>
+                        <span class="game-type">Ghép chữ & nghĩa</span>
+                        <div class="game-score">
+                            <span>Lần chơi cuối: Chưa chơi</span>
+                            <div class="high-score"><i class="fa-solid fa-trophy"></i> Khởi động</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Game 8 -->
+                <a href="game8.html" class="game-card">
+                    <div class="game-thumb" style="background: radial-gradient(circle at top right, #392866, #160f2a);">
+                        <i class="fa-solid fa-hammer"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Đập Chuột</h3>
+                        <span class="game-type">Tìm đúng chữ Hán</span>
+                        <div class="game-score">
+                            <span>Lần chơi cuối: Chưa chơi</span>
+                            <div class="high-score"><i class="fa-solid fa-trophy"></i> Khởi động</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Game 9 -->
+                <a href="game9.html" class="game-card">
+                    <div class="game-thumb" style="background: linear-gradient(135deg, #aed581 0%, #33691e 100%);">
+                        <i class="fa-solid fa-dice"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Rắn Leo Thang</h3>
+                        <span class="game-type">Vượt ải từ vựng</span>
+                        <div class="game-score">
+                            <span>Lần chơi cuối: Chưa chơi</span>
+                            <div class="high-score"><i class="fa-solid fa-trophy"></i> Khởi động</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Leaderboard Section -->
+            <div class="leaderboard">
+                <h3 class="leaderboard-title"><i class="fa-solid fa-ranking-star"></i> Bảng Xếp Hạng Tổng</h3>
+                <ul class="ranking-list" id="ranking-list">
+                    <li class="ranking-item rank-1" id="my-rank-item">
+                        <div class="rank-user"><span class="rank-num">1</span> <i class="fa-solid fa-user"></i> <span
+                                id="rank-username">Bạn (Học viên)</span></div>
+                        <div class="rank-score" id="rank-userscore">0 điểm</div>
+                    </li>
+                </ul>
+            </div>
+
+        </main>
+    </div> <!-- End Layout Container -->
+
+    <!-- Moved login to login.html -->
+
+    <style>
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: default;
+        }
+
+        .user-profile i {
+            color: #2196f3;
+        }
+
+        .logout-btn {
+            font-size: 0.85rem;
+            color: #f44336 !important;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+        const masterScoreEl = document.getElementById('master-score');
+        const rankUsername = document.getElementById('rank-username');
+        const rankUserscore = document.getElementById('rank-userscore');
+
+        // State for HSK and Lesson
+        let currentHsk = 1;
+        let currentLesson = 1;
+
+        // Data Structure for HSK Lessons
+        const hskData = {
+            1: { name: "HSK 1", lessons: 15 },
+            2: { name: "HSK 2", lessons: 15 },
+            3: { name: "HSK 3", lessons: 20 },
+            4: { name: "HSK 4", lessons: 20 }
+        };
+
+        function renderSidebar() {
+            const hskMenu = document.getElementById('hsk-menu');
+            let html = '';
+
+            for (const [hskId, hskInfo] of Object.entries(hskData)) {
+                html += `
+                    <li class="hsk-level">
+                        <div class="hsk-header ${hskId == currentHsk ? 'active' : ''}" onclick="toggleHsk(${hskId})">
+                            ${hskInfo.name} <i class="fa-solid fa-chevron-${hskId == currentHsk ? 'up' : 'down'}" id="hsk-icon-${hskId}"></i>
+                        </div>
+                        <ul class="lesson-menu ${hskId == currentHsk ? 'show' : ''}" id="lessons-hsk-${hskId}">
+                `;
+
+                for (let i = 1; i <= hskInfo.lessons; i++) {
+                    const isActive = (hskId == currentHsk && i == currentLesson);
+                    html += `
+                            <li class="lesson-item ${isActive ? 'active' : ''}" id="lesson-${hskId}-${i}" onclick="selectLesson(${hskId}, ${i})">Bài ${i}</li>
+                    `;
+                }
+
+                html += `
+                        </ul>
+                    </li>
+                `;
+            }
+
+            hskMenu.innerHTML = html;
+        }
+
+        function toggleHsk(hskId) {
+            const lessonMenu = document.getElementById(`lessons-hsk-${hskId}`);
+            const icon = document.getElementById(`hsk-icon-${hskId}`);
+            const header = lessonMenu.previousElementSibling;
+
+            if (lessonMenu.classList.contains('show')) {
+                lessonMenu.classList.remove('show');
+                icon.className = 'fa-solid fa-chevron-down';
+                header.classList.remove('active');
+            } else {
+                lessonMenu.classList.add('show');
+                icon.className = 'fa-solid fa-chevron-up';
+                header.classList.add('active');
+            }
+        }
+
+        function selectLesson(hskId, lessonId) {
+            currentHsk = hskId;
+            currentLesson = lessonId;
+
+            // Update UI
+            document.querySelectorAll('.lesson-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`lesson-${hskId}-${lessonId}`).classList.add('active');
+            document.getElementById('current-lesson-title').innerHTML = `<i class="fa-solid fa-book-open"></i> HSK ${hskId} - Bài ${lessonId}`;
+
+            // Update game links dynamically with URL parameters
+            updateGameLinks();
+        }
+
+        function updateGameLinks() {
+            const gameCards = document.querySelectorAll('.game-card');
+            gameCards.forEach((card, index) => {
+                // Game types mapping: index + 1 maps to game1.html, game2.html, etc.
+                const gameNum = index + 1;
+                card.href = `game${gameNum}.html?hsk=${currentHsk}&bai=${currentLesson}`;
+            });
+        }
+
+        // Check login state on load and initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            const currentUser = JSON.parse(localStorage.getItem('eduGameUser'));
+
+            if (currentUser) {
+                // Logged in
+                updateDashboard(currentUser);
+            } else {
+                // Not logged in, redirect to login page
+                window.location.href = 'login.html';
+            }
+
+            // Init Sidebar Menu
+            renderSidebar();
+            selectLesson(currentHsk, currentLesson);
+        });
+
+        function logout() {
+            localStorage.removeItem('eduGameUser');
+            window.location.reload();
+        }
+
+        function saveProgress() {
+            const currentUser = JSON.parse(localStorage.getItem('eduGameUser'));
+            let usersDB = JSON.parse(localStorage.getItem('eduUsersDB') || '{}');
+
+            if (currentUser && currentUser.email && usersDB[currentUser.email]) {
+                usersDB[currentUser.email].savedScore = currentUser.totalScore;
+                localStorage.setItem('eduUsersDB', JSON.stringify(usersDB));
+                alert(`Tiến độ của bạn (${currentUser.totalScore} điểm) đã được lưu thành công!`);
+            } else {
+                alert('Không thể lưu tiến độ, vui lòng đăng nhập lại.');
+            }
+        }
+
+        function updateDashboard(user) {
+            // Update User Nav Area
+            const userNav = document.querySelector('.user-nav');
+            // Add Save button beside Logout
+            userNav.innerHTML = `
+                <a href="#" class="active"><i class="fa-solid fa-layer-group"></i> Kho trò chơi</a>
+                <a href="profile.html" class="user-profile" title="Xem hồ sơ cá nhân" style="text-decoration:none;">
+                    <i class="fa-solid fa-circle-user"></i> <span>${user.name}</span>
+                </a>
+                <button class="save-btn" onclick="saveProgress()" style="background:none;border:none;cursor:pointer;font-size:0.85rem;color:#4CAF50;margin-left:5px;font-family:inherit;"><i class="fa-solid fa-floppy-disk"></i> Lưu điểm</button>
+                <a href="#" class="logout-btn" onclick="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Đăng xuất</a>
+            `;
+
+            // Update user info banner
+            const bannerTitle = document.querySelector('.user-info h1');
+            bannerTitle.textContent = `Chào mừng trở lại, ${user.name}!`;
+
+            // Display Score
+            const userScore = user.totalScore || 0;
+            masterScoreEl.textContent = userScore.toLocaleString();
+
+            renderLeaderboard(user);
+        }
+
+        function renderLeaderboard(currentUser) {
+            const rankingList = document.getElementById('ranking-list');
+            let usersDB = JSON.parse(localStorage.getItem('eduUsersDB') || '{}');
+
+            // Convert to array
+            let usersArray = Object.values(usersDB);
+
+            // If empty (should not happen if logged in correctly through new system)
+            if (usersArray.length === 0) {
+                if (currentUser && currentUser.email) {
+                    usersArray.push({
+                        email: currentUser.email,
+                        name: currentUser.name,
+                        highScore: currentUser.totalScore
+                    });
+                }
+            }
+
+            // Sort by high score descending
+            usersArray.sort((a, b) => b.highScore - a.highScore);
+
+            let html = '';
+            usersArray.forEach((u, index) => {
+                const rank = index + 1;
+                // We use u.username (converted to lower case as it is the key format) or u.email
+                // Because `currentUser.email` stores the unique login ID (which is the userKey in the DB).
+                const isMe = currentUser && (
+                    (u.username && u.username.toLowerCase() === currentUser.email) ||
+                    (u.email && u.email.toLowerCase() === currentUser.email)
+                );
+                const rankClass = rank <= 3 ? `rank-${rank}` : '';
+                const displayName = isMe ? `${u.name} (Bạn)` : u.name;
+
+                html += `
+                    <li class="ranking-item ${rankClass}">
+                        <div class="rank-user">
+                            <span class="rank-num">${rank}</span> 
+                            <i class="fa-solid fa-user"></i> 
+                            <span>${displayName}</span>
+                        </div>
+                        <div class="rank-score">${u.highScore.toLocaleString()} điểm</div>
+                    </li>
+                `;
+            });
+
+            rankingList.innerHTML = html;
+        }
+    </script>
+</body>
+
+</html>

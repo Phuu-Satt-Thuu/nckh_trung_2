@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kéo Thả Chữ Hán - ChiDepHCMUE</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="game7.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="brand-logo">
+                <img src="images/logo.png" alt="Logo" style="height: 32px; width: auto; object-fit: contain;"> ChiDepHCMUE
+            </a>
+            <div class="user-info-area">
+                <a href="profile.html" class="user-link">
+                    <i class="fa-solid fa-circle-user"></i> <span id="username-display">Khách</span>
+                </a>
+                <div class="score-display">
+                    Điểm: <span id="master-score" class="score-value">0</span>
+                </div>
+            </div>
+            <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Game Header -->
+        <div class="game-header">
+            <h2><i class="fa-solid fa-hand-pointer"></i> Kéo Thả Chữ Hán</h2>
+            <div class="controls">
+                <button class="action-btn" id="restart-btn"><i class="fa-solid fa-rotate-right"></i> Chơi lại</button>
+            </div>
+        </div>
+
+        <div class="game-info-bar">
+            <div class="round-indicator" id="round-indicator">Câu hỏi: 1 / 5</div>
+            <div class="timer" id="timer-display"><i class="fa-solid fa-clock"></i> 00:30</div>
+        </div>
+
+        <div class="instructions">
+            <p><i class="fa-solid fa-circle-info"></i> Hãy kéo các thẻ chữ Hán ở phía trên thả vào các ô trống thích hợp phía trên nghĩa Tiếng Việt tương ứng.</p>
+        </div>
+
+        <!-- Draggable Source Area -->
+        <div class="source-container" id="source-pool">
+            <!-- Draggable elements injected here via JS -->
+        </div>
+
+        <!-- Drop Target Area -->
+        <div class="target-container" id="target-slots">
+            <!-- Drop zones injected here via JS -->
+        </div>
+
+        <div class="submit-area">
+            <button class="submit-btn" id="submit-btn">Nộp Bài <i class="fa-solid fa-paper-plane"></i></button>
+            <button class="submit-btn next-btn" id="next-btn" style="display: none; background-color: #1a73e8; color: white; border-color: #1a73e8;">Câu tiếp theo <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="vocabData.js"></script>
+    <script src="game7.js"></script>
+</body>
+
+</html>

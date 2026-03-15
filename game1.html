@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm Cặp Từ - ChiDepHCMUE</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="game1.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="brand-logo">
+                <img src="images/logo.png" alt="Logo" style="height: 32px; width: auto; object-fit: contain;"> ChiDepHCMUE
+            </a>
+            <div class="user-info">
+                <span><i class="fa-solid fa-circle-user"></i> <span id="display-username">Học viên</span></span>
+                <span class="score-badge"><i class="fa-solid fa-star"></i> <span id="master-score">0</span></span>
+            </div>
+            <a href="index.html" class="back-link"><i class="fa-solid fa-house"></i> Về Trang Chủ</a>
+        </div>
+    </header>
+
+    <main class="game-container">
+        <!-- Sidebar Info -->
+        <aside class="game-sidebar">
+            <div class="info-card">
+                <h3>Câu 1 / 1</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%;"></div>
+                </div>
+                <div class="score-display">
+                    <span>Điểm số:</span>
+                    <strong id="score">0</strong>
+                </div>
+                <div class="score-display" style="margin-top: 15px; color: #f44336;">
+                    <span>Thời gian:</span>
+                    <strong id="timer"><i class="fa-regular fa-clock"></i> 3:00</strong>
+                </div>
+            </div>
+
+            <div class="instructions-card">
+                <h4><i class="fa-solid fa-circle-info"></i> Cách chơi:</h4>
+                <p>Tìm và chọn 2 ô chứa <b>chữ Hán giống hệt nhau</b> để triệt tiêu chúng. Hãy dọn sạch các ô trước khi hết giờ!</p>
+            </div>
+
+            <button class="action-btn" id="restart-btn"><i class="fa-solid fa-rotate-right"></i> Chơi lại</button>
+        </aside>
+
+        <!-- Main Game Area -->
+        <section class="game-area">
+            <div class="game-header">
+                <h2 id="question-title"><i class="fa-solid fa-link"></i> Nối cặp từ giống nhau</h2>
+            </div>
+
+            <!-- Pikachu Grid -->
+            <div class="pikachu-grid" id="game-grid">
+                <!-- Cards will be generated here by JS -->
+            </div>
+
+            <!-- Result Feedback -->
+            <div id="feedback" class="feedback-message"></div>
+        </section>
+    </main>
+
+    <!-- Result Modal -->
+    <div class="overlay" id="result-modal">
+        <div class="modal-box">
+            <div id="result-icon-container" class="result-icon success"><i id="result-icon"
+                    class="fa-solid fa-trophy"></i></div>
+            <h2 id="result-title">Hoàn Thành Xuất Sắc!</h2>
+            <p id="result-message">Bạn đã nhận được <b id="final-score"></b> điểm.</p>
+            <div id="vocab-container" class="vocab-section" style="display: none;"></div>
+            <div class="modal-actions">
+                <button class="action-btn" onclick="window.location.reload()"><i class="fa-solid fa-rotate-right"></i>
+                    Chơi Lại</button>
+                <button class="action-btn secondary" onclick="window.location.href='index.html'"><i
+                        class="fa-solid fa-house"></i> Về Trang Chủ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="vocabData.js"></script>
+    <script src="game1.js"></script>
+
+</body>
+
+</html>

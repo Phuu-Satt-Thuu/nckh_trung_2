@@ -1,0 +1,377 @@
+/* game6.css (Galaxian Retro Space Theme) */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    background-color: #0b0c10;
+    color: #c5c6c7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Pixel Font Helper */
+.pixel-text {
+    font-family: 'Press Start 2P', cursive;
+    letter-spacing: 1px;
+}
+
+/* Header */
+.main-header {
+    background: #1f2833;
+    border-bottom: 3px solid #66fcf1;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-logo {
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #66fcf1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-shadow: 0 0 10px rgba(102, 252, 241, 0.5);
+}
+
+.user-info {
+    display: flex;
+    gap: 20px;
+    font-weight: 600;
+    color: #111;
+    background: #66fcf1;
+    padding: 8px 20px;
+    border-radius: 30px;
+}
+
+.score-badge {
+    color: #0b0c10;
+    font-weight: bold;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #45a29e;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: #66fcf1;
+}
+
+/* Layout */
+.game-container {
+    max-width: 1000px;
+    margin: 15px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 20px;
+    flex: 1;
+}
+
+/* Sidebar */
+.game-sidebar {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pixel-box {
+    background: #1f2833;
+    border: 4px solid #45a29e;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: inset 0 0 10px #0b0c10, 0 0 15px rgba(69, 162, 158, 0.3);
+}
+
+.info-card h3 {
+    color: #66fcf1;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    text-align: center;
+    text-shadow: 0 0 5px #66fcf1;
+}
+
+.life-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: #c5c6c7;
+}
+
+#lives-display {
+    display: flex;
+    gap: 5px;
+}
+
+.life-icon {
+    color: #333;
+    font-size: 1.3rem;
+    transition: color 0.3s;
+}
+
+.life-icon.on {
+    color: #f44336;
+    text-shadow: 0 0 5px #f44336;
+}
+
+.score-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+    color: #c5c6c7;
+    margin-bottom: 25px;
+}
+
+.score-display strong {
+    color: #66fcf1;
+    font-size: 1.2rem;
+}
+
+.target-word-box {
+    text-align: center;
+    padding-top: 15px;
+    border-top: 2px dashed #45a29e;
+}
+
+.target-word-box span {
+    display: block;
+    margin-bottom: 15px;
+    color: #c5c6c7;
+}
+
+.big-chinese-char {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #ff9800;
+    text-shadow: 0 0 15px rgba(255, 152, 0, 0.8), 2px 2px 0 #111;
+    background: #0b0c10;
+    display: inline-block;
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+    border-radius: 12px;
+    border: 2px solid #ff9800;
+}
+
+.instructions-card h4 {
+    color: #66fcf1;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #45a29e;
+    padding-bottom: 10px;
+}
+
+.instructions-card p {
+    color: #c5c6c7;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+/* Buttons */
+.action-btn {
+    background: transparent;
+    border: 2px solid #66fcf1;
+    color: #66fcf1;
+    padding: 15px 20px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    text-transform: uppercase;
+}
+
+.action-btn:hover {
+    background: #66fcf1;
+    color: #0b0c10;
+    box-shadow: 0 0 15px rgba(102, 252, 241, 0.6);
+}
+
+.action-btn.secondary {
+    border-color: #45a29e;
+    color: #45a29e;
+}
+
+.action-btn.secondary:hover {
+    background: #45a29e;
+    color: #0b0c10;
+}
+
+.pixel-btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+}
+
+.pixel-btn-2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+}
+
+/* Game Area */
+.game-area {
+    flex: 1;
+    background: #000;
+    border: 6px solid #1f2833;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 0 30px rgba(102, 252, 241, 0.2);
+    overflow: hidden;
+}
+
+canvas#gameCanvas {
+    background: #000;
+    /* Simulate starfield somewhat with CSS gradient if we want, but we'll draw stars in JS */
+    cursor: crosshair;
+    display: block;
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    gap: 30px;
+    text-align: center;
+}
+
+.game-overlay h1 {
+    color: #66fcf1;
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+/* Modal */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(2px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    background: #0b0c10;
+}
+
+.stats-box {
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.stat span {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+#result-modal-box.wide {
+    max-width: 500px;
+}
+
+.vocab-section {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid #45a29e;
+    padding: 15px;
+    border-radius: 8px;
+    background: #111;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.vocab-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #333;
+}
+
+.vocab-item:last-child {
+    border-bottom: none;
+}
+
+.vocab-word {
+    font-weight: bold;
+    color: #66fcf1;
+    font-size: 1.2rem;
+}
+
+.vocab-meaning {
+    color: #c5c6c7;
+    font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .game-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .game-sidebar {
+        width: 100%;
+        max-width: 600px;
+        order: 2;
+    }
+
+    .game-area {
+        order: 1;
+        width: 100%;
+        max-width: 600px;
+    }
+
+    canvas#gameCanvas {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 6/7;
+    }
+}
